@@ -1,6 +1,6 @@
 // src/components/MovieFormModal.tsx
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Modal,
   TextInput,
@@ -58,10 +58,10 @@ export function MovieFormModal({ opened, onClose, movieToEdit }: MovieFormModalP
     initialValues: {
       title: '',
       genre: [] as Genre[],
-      rating: 3,
+      rating: 0,
       watched: true,
       imageUrl: '',
-      year: new Date().getFullYear(),
+      year: null,
       comment: '',
     },
     validate: {
@@ -88,7 +88,24 @@ export function MovieFormModal({ opened, onClose, movieToEdit }: MovieFormModalP
 
         return null;
       },
-      genre: (value) => (!value || value.length === 0 ? 'Selecciona al menos un género' : null),
+      genre: (value) =>  {
+        if(!value || value.length === 0) {
+          return 'Selecciona al menos un género';
+        }
+        return null;
+      },
+      rating: (value) => {
+        if (value < 0 || value > 5) {
+          return 'La calificación debe estar entre 0 y 5';
+        }
+        return null;
+      },
+      year: (value) => {
+        if (value && (value < 1888 || value > 2100)) {
+          return 'Ingresa un año válido (1888-2100)';
+        }
+        return null;
+      }
     },
   });
 
@@ -144,6 +161,13 @@ export function MovieFormModal({ opened, onClose, movieToEdit }: MovieFormModalP
   };
 
   const inputStyle = { input: { fontSize: '16px' } };
+  const isFormValid = 
+  form.values.title.trim() !== '' && 
+  form.values.genre.length > 0 && 
+  form.values.year !== '' && 
+  form.values.year !== null && 
+  form.values.rating >= 0;
+
 
   return (
     <Modal
@@ -234,7 +258,7 @@ export function MovieFormModal({ opened, onClose, movieToEdit }: MovieFormModalP
             <Button variant="default" onClick={onClose}>
               Cancelar
             </Button>
-            <Button type="submit" color="blue">
+            <Button type="submit" color="blue" disabled={!isFormValid}>
               {movieToEdit ? 'Guardar Cambios' : 'Agregar'}
             </Button>
           </Group>
