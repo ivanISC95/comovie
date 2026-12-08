@@ -1,6 +1,6 @@
 // src/components/MovieFormModal.tsx
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import {
   Modal,
   TextInput,
@@ -61,7 +61,7 @@ export function MovieFormModal({ opened, onClose, movieToEdit }: MovieFormModalP
       rating: 0,
       watched: true,
       imageUrl: '',
-      year: null,
+      year: new Date().getFullYear(),
       comment: '',
     },
     validate: {
@@ -164,8 +164,6 @@ export function MovieFormModal({ opened, onClose, movieToEdit }: MovieFormModalP
   const isFormValid = 
   form.values.title.trim() !== '' && 
   form.values.genre.length > 0 && 
-  form.values.year !== '' && 
-  form.values.year !== null && 
   form.values.rating >= 0;
 
 
